@@ -8,7 +8,7 @@ type Category = "Coffee & Drinks" | "Food" | "Gelato";
 const menuData = {
   "Coffee & Drinks": [
     { name: "Espresso Siciliano", desc: "Short, strong, and perfectly crema-topped.", price: "€2", img: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?q=80&w=800&auto=format&fit=crop" },
-    { name: "Cappuccino", desc: "Rich espresso with steamed milk and a deep layer of foam.", price: "€3.5", img: "https://images.unsplash.com/photo-1572442388796-11668a67ef84?q=80&w=800&auto=format&fit=crop" },
+    { name: "Cappuccino", desc: "Rich espresso with steamed milk and a deep layer of foam.", price: "€3.5", img: "https://images.unsplash.com/photo-1534778101976-62847782c213?q=80&w=800&auto=format&fit=crop" },
     { name: "Aperol Spritz", desc: "The classic Italian sunset in a glass with prosecco.", price: "€8", img: "https://images.unsplash.com/photo-1560512823-829485b8bf24?q=80&w=800&auto=format&fit=crop" },
   ],
   "Food": [
@@ -38,8 +38,16 @@ export default function MenuPreview() {
           transition={{ duration: 0.8 }}
           className="mb-16"
         >
-          <h4 className="text-accent uppercase tracking-[0.3em] text-sm font-bold mb-4">Taste of Italy</h4>
-          <h2 className="text-4xl md:text-5xl font-serif text-secondary mb-8">Discover Our Menu</h2>
+          <h4 className="text-transparent bg-clip-text bg-gradient-accent uppercase tracking-[0.3em] text-sm font-bold mb-4">Taste of Italy</h4>
+          <h2 className="text-4xl md:text-5xl font-serif text-secondary mb-10 relative pb-8 inline-block">
+            Discover Our Menu
+            {/* Modern 3D Pill Divider */}
+            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 flex items-center justify-center w-24">
+              <div className="h-[4px] w-full bg-gradient-accent rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_rgba(225,48,108,0.4)] relative">
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full border-[3px] border-accent shadow-sm"></div>
+              </div>
+            </div>
+          </h2>
           
           {/* Category Tabs */}
           <div className="flex flex-wrap justify-center gap-4">
@@ -49,8 +57,8 @@ export default function MenuPreview() {
                 onClick={() => setActiveCategory(cat)}
                 className={`px-8 py-3 uppercase tracking-wider text-sm font-bold transition-all duration-300 rounded-xl shadow-3d
                   ${activeCategory === cat 
-                    ? "bg-accent text-white" 
-                    : "glass-3d text-secondary hover:bg-white"}`}
+                    ? "bg-gradient-accent text-white hover:shadow-lg hover:-translate-y-0.5" 
+                    : "glass-3d text-secondary hover:bg-white hover:text-accent hover:-translate-y-0.5"}`}
               >
                 {cat}
               </button>
@@ -68,7 +76,7 @@ export default function MenuPreview() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.4, delay: index * 0.1 }}
-                className="group relative bg-white rounded-2xl overflow-hidden shadow-3d transition-all duration-500 cursor-pointer"
+                className="group relative bg-[#F8FAFC] rounded-2xl overflow-hidden shadow-3d transition-all duration-500 cursor-pointer border border-secondary/5"
               >
                 {/* Image */}
                 <div className="h-64 overflow-hidden">
@@ -80,10 +88,10 @@ export default function MenuPreview() {
                 </div>
                 
                 {/* Content */}
-                <div className="p-8 text-left relative z-10 bg-white">
+                <div className="p-8 text-left relative z-10 bg-[#F8FAFC] group-hover:bg-slate-100 transition-colors duration-500">
                   <div className="flex justify-between items-center border-b border-secondary/10 pb-4 mb-4">
                     <h3 className="text-xl font-bold text-secondary group-hover:text-accent transition-colors duration-300">{item.name}</h3>
-                    <span className="text-accent font-black text-lg">{item.price}</span>
+                    <span className="text-transparent bg-clip-text bg-gradient-accent font-black text-lg">{item.price}</span>
                   </div>
                   <p className="text-secondary/70 font-medium text-sm leading-relaxed">
                     {item.desc}

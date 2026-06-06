@@ -54,11 +54,19 @@ export default function SpecialDishes() {
           transition={{ duration: 0.8 }}
           className="mb-16"
         >
-          <h4 className="text-accent uppercase tracking-[0.3em] text-sm font-bold mb-4">House Specials</h4>
-          <h2 className="text-4xl md:text-5xl font-serif text-secondary">Our Bestsellers</h2>
+          <h4 className="text-transparent bg-clip-text bg-gradient-accent uppercase tracking-[0.3em] text-sm font-bold mb-4">House Specials</h4>
+          <h2 className="text-4xl md:text-5xl font-serif text-secondary relative pb-8 inline-block">
+            Our Bestsellers
+            {/* Modern 3D Pill Divider */}
+            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 flex items-center justify-center w-24">
+              <div className="h-[4px] w-full bg-gradient-accent rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_rgba(225,48,108,0.4)] relative">
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full border-[3px] border-accent shadow-sm"></div>
+              </div>
+            </div>
+          </h2>
         </motion.div>
 
-        <div className="relative w-full max-w-5xl mx-auto h-[600px] rounded-3xl overflow-hidden group shadow-3d">
+        <div className="relative w-full max-w-5xl mx-auto h-[600px] rounded-[2rem] overflow-hidden group shadow-3d border border-white/60">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentIndex}
@@ -73,30 +81,30 @@ export default function SpecialDishes() {
                 style={{ backgroundImage: `url(${specials[currentIndex].img})` }}
               />
               {/* Gradient overlay for readability */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
               
               <div className="absolute bottom-0 left-0 right-0 p-10 md:p-16 text-left">
                 <motion.h3 
-                  initial={{ y: 20, opacity: 0 }}
+                  initial={{ y: 30, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
-                  transition={{ delay: 0.3, duration: 0.5 }}
-                  className="text-3xl md:text-5xl font-bold text-white mb-4 drop-shadow-lg"
+                  transition={{ delay: 0.3, duration: 0.6, type: "spring" }}
+                  className="text-3xl md:text-5xl font-bold text-white mb-4 drop-shadow-md"
                 >
                   {specials[currentIndex].name}
                 </motion.h3>
                 <motion.p 
                   initial={{ y: 20, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
-                  transition={{ delay: 0.5, duration: 0.5 }}
-                  className="text-white/90 text-lg max-w-2xl font-medium leading-relaxed mb-8 drop-shadow-md"
+                  transition={{ delay: 0.5, duration: 0.6 }}
+                  className="text-white/90 text-lg max-w-2xl font-medium leading-relaxed mb-8 drop-shadow-sm"
                 >
                   {specials[currentIndex].desc}
                 </motion.p>
                 <motion.button 
-                  initial={{ y: 20, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
+                  initial={{ y: 20, opacity: 0, scale: 0.9 }}
+                  animate={{ y: 0, opacity: 1, scale: 1 }}
                   transition={{ delay: 0.7, duration: 0.5 }}
-                  className="px-8 py-3 bg-accent text-white uppercase tracking-widest text-sm font-bold rounded-xl shadow-3d hover:bg-highlight hover:text-white transition-colors duration-300"
+                  className="px-8 py-3 bg-gradient-accent text-white uppercase tracking-widest text-sm font-bold rounded-full shadow-3d hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
                 >
                   Try It Today
                 </motion.button>

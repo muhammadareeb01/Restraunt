@@ -41,8 +41,8 @@ export default function Navbar() {
       className={cn(
         "fixed top-4 left-4 right-4 md:top-6 md:left-1/2 md:-translate-x-1/2 md:w-[90%] lg:w-[80%] max-w-6xl z-50 transition-all duration-500 rounded-2xl",
         isScrolled
-          ? "glass-3d py-3 md:py-4 shadow-3d border border-white/40"
-          : "bg-transparent py-4 md:py-6"
+          ? "bg-white py-3 md:py-4 shadow-3d border border-secondary/10"
+          : "bg-white/40 backdrop-blur-md border border-white/20 py-4 md:py-5 shadow-lg"
       )}
     >
       <div className="px-6 flex justify-between items-center">

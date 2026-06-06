@@ -49,8 +49,16 @@ export default function Testimonials() {
           transition={{ duration: 0.8 }}
           className="mb-16"
         >
-          <h4 className="text-accent uppercase tracking-[0.3em] text-sm font-bold mb-4">Words From Our Guests</h4>
-          <h2 className="text-4xl md:text-5xl font-serif text-secondary">Loved by Locals</h2>
+          <h4 className="text-transparent bg-clip-text bg-gradient-accent uppercase tracking-[0.3em] text-sm font-bold mb-4">Words From Our Guests</h4>
+          <h2 className="text-4xl md:text-5xl font-serif text-secondary relative pb-8 inline-block">
+            Loved by Locals
+            {/* Modern 3D Pill Divider */}
+            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 flex items-center justify-center w-24">
+              <div className="h-[4px] w-full bg-gradient-accent rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_rgba(225,48,108,0.4)] relative">
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full border-[3px] border-accent shadow-sm"></div>
+              </div>
+            </div>
+          </h2>
         </motion.div>
 
         <div className="relative max-w-4xl mx-auto h-[400px] md:h-[300px]">

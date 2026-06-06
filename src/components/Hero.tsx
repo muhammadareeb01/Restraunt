@@ -8,15 +8,15 @@ export default function Hero() {
     <section id="home" className="relative h-screen w-full flex items-center justify-center overflow-hidden">
       {/* Background Image with Parallax effect */}
       <motion.div 
-        className="absolute inset-0 z-0"
+        className="absolute inset-0 z-0 overflow-hidden"
         initial={{ scale: 1.1 }}
         animate={{ scale: 1 }}
         transition={{ duration: 1.5, ease: "easeOut" }}
       >
-        <div className="absolute inset-0 bg-[url('/hero-bg.png')] bg-cover bg-center bg-no-repeat scale-105" />
-        {/* Stronger overlay for readability */}
-        <div className="absolute inset-0 bg-black/40" />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/20 to-primary/100" />
+        <div className="absolute inset-0 bg-[url('/hero-bg.png')] bg-cover bg-[position:center_30%] bg-no-repeat scale-105" />
+        {/* Lighter overlay since the box is now more transparent */}
+        <div className="absolute inset-0 bg-black/20" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/10 to-primary/100" />
       </motion.div>
 
       {/* Content */}
@@ -25,7 +25,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 50, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1, delay: 0.2, type: "spring", stiffness: 100 }}
-          className="glass-3d p-10 md:p-16 rounded-[2rem] max-w-4xl mx-auto shadow-3d border border-white/60 backdrop-blur-xl"
+          className="bg-white/15 backdrop-blur-[16px] p-10 md:p-16 rounded-[2rem] max-w-4xl mx-auto shadow-[0_8px_32px_0_rgba(31,38,135,0.15)] border border-white/40"
         >
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
@@ -41,7 +41,7 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.8 }}
-            className="text-lg md:text-2xl text-secondary/80 mb-10 max-w-2xl mx-auto font-medium tracking-wide"
+            className="text-lg md:text-2xl text-secondary mb-10 max-w-2xl mx-auto font-semibold tracking-wide drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]"
           >
             Authentic taste, perfect espresso, unforgettable gelato in Catania.
           </motion.p>

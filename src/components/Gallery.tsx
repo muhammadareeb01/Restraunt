@@ -27,8 +27,16 @@ export default function Gallery() {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h4 className="text-accent uppercase tracking-[0.3em] text-sm font-bold mb-4">Visual Journey</h4>
-          <h2 className="text-4xl md:text-5xl font-serif text-secondary">Life at Ciao</h2>
+          <h4 className="text-transparent bg-clip-text bg-gradient-accent uppercase tracking-[0.3em] text-sm font-bold mb-4">Visual Journey</h4>
+          <h2 className="text-4xl md:text-5xl font-serif text-secondary relative pb-8 inline-block">
+            Life at Ciao
+            {/* Modern 3D Pill Divider */}
+            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 flex items-center justify-center w-24">
+              <div className="h-[4px] w-full bg-gradient-accent rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_4px_10px_rgba(225,48,108,0.4)] relative">
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full border-[3px] border-accent shadow-sm"></div>
+              </div>
+            </div>
+          </h2>
         </motion.div>
 
         {/* CSS Grid "Masonry" */}
@@ -43,8 +51,8 @@ export default function Gallery() {
               className={`relative overflow-hidden group cursor-pointer shadow-3d rounded-2xl ${img.className}`}
               onClick={() => setSelectedImage(img.src)}
             >
-              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 flex items-center justify-center">
-                <span className="text-white font-serif tracking-widest uppercase text-sm border-b border-white pb-1">View</span>
+              <div className="absolute inset-0 bg-gradient-to-t from-accent/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 flex items-end justify-center pb-6">
+                <span className="text-white font-bold tracking-widest uppercase text-sm border-b-2 border-white pb-1 drop-shadow-md transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">View Details</span>
               </div>
               <img 
                 src={img.src} 
